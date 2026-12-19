@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Photo Gallery</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 20px;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  #image {
+    width: 90%;
+    max-width: 640px;
+    height: 420px;
+    margin: 0 auto;
+    background-color: #333333;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    border: 3px solid #1a1a1a;
+  }
+  #caption {
+    text-align: center;
+    font-size: 1.1em;
+    margin: 12px auto 30px;
+    max-width: 640px;
+  }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .gallery img {
+    width: 240px;
+    max-width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid #1a1a1a;
+  }
+  .gallery img:hover,
+  .gallery img:focus {
+    outline: 4px solid #0b57d0;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body onload="addTabFocus()">
+
+<h1>Interactive Photo Gallery</h1>
+
+<main>
+  <h2>Preview</h2>
+  <div id="image"></div>
+  <p id="caption">Hover over an image below, or tab to it, to show it here.</p>
+
+  <h2>Images</h2>
+  <div class="gallery">
+    <img src="images/sunrise-hand.png" alt="Hand forming a circle around the rising sun, with dark hills below and a warm orange sky" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="images/sunset-waves.png" alt="Waves breaking on a beach at sunset under pink and orange clouds" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="images/green-ridge.png" alt="Green grassy mountain ridge with rocky cliffs under a cloudy sky, with pale grey peaks behind" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="images/frozen-lake.png" alt="Sunrise over a frozen lake with blue ice chunks in the foreground and mountains in the distance" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="images/camel-caravan.png" alt="Riders on camels crossing orange sand dunes in the desert under a cloudy sky" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="images/lion-resting.png" alt="Male lion with a full golden mane lying in green grass and looking off to the side, with another lion resting behind him" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  </div>
+</main>
+
+<script>
+  var defaultText = "Hover over an image below, or tab to it, to show it here.";
+
+  function upDate(previewPic) {
+    document.getElementById("image").style.backgroundImage = "url('" + previewPic.src + "')";
+    document.getElementById("caption").textContent = previewPic.alt;
+  }
+
+  function unDo() {
+    document.getElementById("image").style.backgroundImage = "none";
+    document.getElementById("caption").textContent = defaultText;
+  }
+
+  function addTabFocus() {
+    console.log("addTabFocus ran - page loaded");
+    var pics = document.querySelectorAll(".gallery img");
+    for (var i = 0; i < pics.length; i++) {
+      pics[i].setAttribute("tabindex", "0");
+      console.log("tabindex added to image " + (i + 1));
+    }
+  }
+</script>
+
+</body>
+</html>
